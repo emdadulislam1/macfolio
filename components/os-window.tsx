@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
 import { WindowContent } from "./window-content"
+import { useTheme } from "@/hooks/use-theme"
 
 interface OSWindowProps {
   id: string
@@ -36,17 +37,22 @@ export function OSWindow({
 }: OSWindowProps) {
   const [isDragging, setIsDragging] = useState(false)
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
+  const { theme } = useTheme()
   const windowRef = useRef<HTMLDivElement>(null)
 
   const handleMouseDown = (e: React.MouseEvent) => {
-    if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains("window-header")) {
-      setIsDragging(true)
-      setDragOffset({
-        x: e.clientX - position.x,
-        y: e.clientY - position.y,
-      })
-      onFocus()
+    // Allow dragging only from the header area, not from buttons
+    const target = e.target as HTMLElement
+    if (target.tagName === 'BUTTON' || target.closest('button')) {
+      return
     }
+    
+    setIsDragging(true)
+    setDragOffset({
+      x: e.clientX - position.x,
+      y: e.clientY - position.y,
+    })
+    onFocus()
   }
 
   useEffect(() => {
@@ -79,20 +85,31 @@ export function OSWindow({
   return (
     <div
       ref={windowRef}
-      className="absolute glass-strong rounded-2xl shadow-3xl border border-white/30 overflow-hidden animate-scale-in backdrop-blur-2xl"
+      className={`
+        absolute rounded-2xl shadow-3xl border overflow-hidden animate-scale-in backdrop-blur-2xl
+        ${theme === 'dark' 
+          ? 'bg-gray-800/90 border-gray-600/50' 
+          : 'bg-white/90 border-gray-300/50'
+        }
+      `}
       style={{
         left: position.x,
         top: position.y + 32, // Account for menu bar
         width: size.width,
         height: size.height,
         zIndex,
-        background: 'rgba(255, 255, 255, 0.08)',
       }}
       onMouseDown={() => onFocus()}
     >
       {/* Window Header with modern glass effect */}
       <div
-        className="window-header flex items-center justify-between px-5 py-4 bg-gradient-to-r from-white/10 via-white/5 to-white/10 cursor-move border-b border-white/10"
+        className={`
+          window-header flex items-center justify-between px-5 py-4 cursor-move border-b transition-colors
+          ${theme === 'dark' 
+            ? 'bg-gray-700/80 border-gray-600/50' 
+            : 'bg-gray-100/80 border-gray-300/50'
+          }
+        `}
         onMouseDown={handleMouseDown}
       >
         {/* Traffic lights with improved design */}
@@ -101,30 +118,38 @@ export function OSWindow({
             className="group w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center" 
             onClick={onClose}
           >
-            <span className="opacity-0 group-hover:opacity-100 text-red-900 text-xs font-bold transition-opacity">×</span>
+            <span className="opacity-0 group-hover:opacity-100 text-red-900 text-[10px] font-bold transition-opacity">×</span>
           </button>
           <button
             className="group w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center"
             onClick={onMinimize}
           >
-            <span className="opacity-0 group-hover:opacity-100 text-yellow-900 text-xs font-bold transition-opacity">−</span>
+            <span className="opacity-0 group-hover:opacity-100 text-yellow-900 text-[10px] font-bold transition-opacity">−</span>
           </button>
           <button className="group w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center">
-            <span className="opacity-0 group-hover:opacity-100 text-green-900 text-xs font-bold transition-opacity">+</span>
+            <span className="opacity-0 group-hover:opacity-100 text-green-900 text-[10px] font-bold transition-opacity">+</span>
           </button>
         </div>
         
-        {/* Window title with glass effect */}
+        {/* Window title */}
         <div className="flex-1 text-center">
-          <span className="text-sm font-semibold text-white/90 drop-shadow-sm">{title}</span>
+          <span className={`
+            text-sm font-semibold drop-shadow-sm
+            ${theme === 'dark' ? 'text-white/90' : 'text-gray-900/90'}
+          `}>
+            {title}
+          </span>
         </div>
         
         {/* Window controls spacer */}
         <div className="w-16" />
       </div>
 
-      {/* Window Content with glass background */}
-      <div className="flex-1 overflow-auto bg-white/5 backdrop-blur-sm">
+      {/* Window Content */}
+      <div className={`
+        flex-1 overflow-auto transition-colors
+        ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}
+      `}>
         <WindowContent type={type} />
       </div>
     </div>

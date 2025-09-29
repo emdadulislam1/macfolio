@@ -8,6 +8,8 @@ import { IOSHomeScreen } from "@/components/ios-home-screen"
 import { IOSAppView } from "@/components/ios-app-view"
 import ModernWallpaper from "@/components/modern-wallpaper"
 import { MacOSMenuBar } from "@/components/macos-menu-bar-modern"
+import { Spotlight } from "@/components/spotlight"
+import { ThemeProvider } from "@/hooks/use-theme"
 import { useIsMobile } from "@/hooks/use-mobile"
 
 export default function OSInterface() {
@@ -24,6 +26,7 @@ export default function OSInterface() {
   >([])
   const [nextZIndex, setNextZIndex] = useState(1000)
   const [currentIOSApp, setCurrentIOSApp] = useState<string | null>(null)
+  const [isSpotlightOpen, setIsSpotlightOpen] = useState(false)
   const isMobile = useIsMobile()
 
   const openWindow = (type: string, title: string) => {
@@ -81,42 +84,53 @@ export default function OSInterface() {
 
   if (isMobile) {
     return (
-      <div className="h-screen w-screen bg-black overflow-hidden relative">
-        {/* iOS wallpaper */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600" />
+      <ThemeProvider>
+        <div className="h-screen w-screen bg-black overflow-hidden relative">
+          {/* iOS wallpaper */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600" />
 
-        {currentIOSApp ? (
-          <IOSAppView appType={currentIOSApp} onClose={() => setCurrentIOSApp(null)} />
-        ) : (
-          <IOSHomeScreen onOpenApp={openWindow} />
-        )}
-      </div>
+          {currentIOSApp ? (
+            <IOSAppView appType={currentIOSApp} onClose={() => setCurrentIOSApp(null)} />
+          ) : (
+            <IOSHomeScreen onOpenApp={openWindow} />
+          )}
+        </div>
+      </ThemeProvider>
     )
   }
 
   return (
-    <div className="h-screen w-screen overflow-hidden relative">
-      {/* Modern macOS wallpaper */}
-      <ModernWallpaper />
+    <ThemeProvider>
+      <div className="h-screen w-screen overflow-hidden relative">
+        {/* Modern macOS wallpaper */}
+        <ModernWallpaper />
 
-      {/* macOS Menu Bar */}
-      <MacOSMenuBar />
+        {/* macOS Menu Bar */}
+        <MacOSMenuBar onSpotlightOpen={() => setIsSpotlightOpen(true)} />
 
-      {/* Desktop with icons */}
-      <Desktop onOpenWindow={openWindow} />
+        {/* Spotlight Search */}
+        <Spotlight 
+          isOpen={isSpotlightOpen} 
+          onClose={() => setIsSpotlightOpen(false)}
+          onOpenWindow={openWindow}
+        />
 
-      {/* Window Manager */}
-      <WindowManager
-        windows={openWindows}
-        onClose={closeWindow}
-        onMinimize={minimizeWindow}
-        onFocus={focusWindow}
-        onUpdatePosition={updateWindowPosition}
-        onUpdateSize={updateWindowSize}
-      />
+        {/* Desktop with icons */}
+        <Desktop onOpenWindow={openWindow} />
 
-      {/* Dock */}
-      <Dock openWindows={openWindows} onOpenWindow={openWindow} onFocusWindow={focusWindow} />
-    </div>
+        {/* Window Manager */}
+        <WindowManager
+          windows={openWindows}
+          onClose={closeWindow}
+          onMinimize={minimizeWindow}
+          onFocus={focusWindow}
+          onUpdatePosition={updateWindowPosition}
+          onUpdateSize={updateWindowSize}
+        />
+
+        {/* Dock */}
+        <Dock openWindows={openWindows} onOpenWindow={openWindow} onFocusWindow={focusWindow} />
+      </div>
+    </ThemeProvider>
   )
 }

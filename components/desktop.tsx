@@ -1,11 +1,13 @@
 "use client"
 import { DesktopIcon } from "./desktop-icon"
+import { useTheme } from "@/hooks/use-theme"
 
 interface DesktopProps {
   onOpenWindow: (type: string, title: string) => void
 }
 
 export function Desktop({ onOpenWindow }: DesktopProps) {
+  const { theme } = useTheme()
   const desktopItems = [
     { 
       id: "about", 

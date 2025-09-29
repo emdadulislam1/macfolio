@@ -30,8 +30,15 @@ export function Dock({ openWindows, onOpenWindow, onFocusWindow }: DockProps) {
   const handleItemClick = (app: (typeof dockApps)[0]) => {
     const openWindow = openWindows.find((w) => w.type === app.type)
     if (openWindow) {
-      onFocusWindow(openWindow.id)
+      if (openWindow.isMinimized) {
+        // Restore the minimized window by triggering the openWindow function
+        onOpenWindow(app.type, app.title)
+      } else {
+        // Focus the existing window
+        onFocusWindow(openWindow.id)
+      }
     } else {
+      // Open new window
       onOpenWindow(app.type, app.title)
     }
   }
