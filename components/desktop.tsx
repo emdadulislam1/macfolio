@@ -1,4 +1,5 @@
 "use client"
+import { Computer, Flashlight, Pencil, Phone, Text, User } from "lucide-react"
 import { DesktopIcon } from "./desktop-icon"
 import { useTheme } from "@/hooks/use-theme"
 
@@ -12,42 +13,42 @@ export function Desktop({ onOpenWindow }: DesktopProps) {
     { 
       id: "about", 
       title: "About Me", 
-      icon: "�‍💻", 
+      icon: <Computer/>, 
       type: "about",
       gradient: "from-blue-500 to-cyan-500"
     },
     { 
       id: "services", 
       title: "Services", 
-      icon: "⚡", 
+      icon: <Flashlight/>, 
       type: "services",
       gradient: "from-purple-500 to-pink-500"
     },
     { 
       id: "portfolio", 
       title: "Portfolio", 
-      icon: "🎨", 
+      icon: <User/>, 
       type: "portfolio",
       gradient: "from-orange-500 to-red-500"
     },
     { 
       id: "contact", 
       title: "Contact", 
-      icon: "�", 
+      icon: <Phone/>, 
       type: "contact",
       gradient: "from-green-500 to-emerald-500"
     },
     { 
       id: "resume", 
       title: "Resume", 
-      icon: "�", 
+      icon: <Text/>, 
       type: "resume",
       gradient: "from-indigo-500 to-blue-500"
     },
     { 
       id: "blog", 
       title: "Blog", 
-      icon: "✍️", 
+      icon: <Pencil/>, 
       type: "blog",
       gradient: "from-yellow-500 to-orange-500"
     },

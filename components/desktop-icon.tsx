@@ -4,7 +4,7 @@ import { useState } from "react"
 
 interface DesktopIconProps {
   title: string
-  icon: string
+  icon: React.ReactNode
   onClick: () => void
   delay?: number
   gradient?: string
@@ -50,23 +50,17 @@ export function DesktopIcon({ title, icon, onClick, delay = 0, gradient = "from-
           <span className="relative z-10 drop-shadow-lg filter brightness-110">{icon}</span>
         </div>
         
-        {/* Glow effect on hover */}
-        {isHovered && (
-          <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${gradient} blur-md opacity-50 animate-pulse`} />
-        )}
+       
       </div>
 
       {/* Label with Glass Effect */}
       <span
         className={`
-        mt-3 text-xs font-medium text-center leading-tight
+        mt-2 text-xs font-medium text-center leading-tight
         px-3 py-1 rounded-lg max-w-20
         transition-all duration-300
         ${isSelected 
-          ? "bg-blue-500/80 text-white backdrop-blur-xl border border-blue-400/50 shadow-lg" 
-          : isHovered 
-            ? "bg-black/40 text-white/95 backdrop-blur-xl border border-white/20" 
-            : "text-white/90"
+          && "bg-blue-500/80 text-white backdrop-blur-xl border border-blue-400/50 shadow-lg" 
         }
         drop-shadow-lg
       `}

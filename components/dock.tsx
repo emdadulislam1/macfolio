@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { DockItem } from "./dock-item"
+import { Apple, Flashlight, PanelsTopLeft, PhoneCallIcon, Settings, Trash2Icon, User } from "lucide-react"
 
 interface DockProps {
   openWindows: Array<{
@@ -18,13 +19,13 @@ export function Dock({ openWindows, onOpenWindow, onFocusWindow }: DockProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   const dockApps = [
-    { id: "finder", title: "Finder", icon: "�", type: "finder", color: "from-blue-500 to-cyan-500" },
-    { id: "about", title: "About", icon: "👨‍�", type: "about", color: "from-purple-500 to-indigo-500" },
-    { id: "services", title: "Services", icon: "⚡", type: "services", color: "from-yellow-500 to-orange-500" },
-    { id: "portfolio", title: "Portfolio", icon: "🎨", type: "portfolio", color: "from-pink-500 to-red-500" },
-    { id: "contact", title: "Contact", icon: "�", type: "contact", color: "from-green-500 to-emerald-500" },
-    { id: "settings", title: "Settings", icon: "⚙️", type: "settings", color: "from-gray-500 to-slate-500" },
-    { id: "trash", title: "Trash", icon: "🗑️", type: "trash", color: "from-red-500 to-pink-500" },
+    { id: "finder", title: "Finder", icon: <Apple/>, type: "finder", color: "from-blue-500 to-cyan-500" },
+    { id: "about", title: "About", icon: <User/>, type: "about", color: "from-purple-500 to-indigo-500" },
+    { id: "services", title: "Services", icon: <Flashlight/>, type: "services", color: "from-yellow-500 to-orange-500" },
+    { id: "portfolio", title: "Portfolio", icon: <PanelsTopLeft/>, type: "portfolio", color: "from-pink-500 to-red-500" },
+    { id: "contact", title: "Contact", icon: <PhoneCallIcon/>, type: "contact", color: "from-green-500 to-emerald-500" },
+    { id: "settings", title: "Settings", icon: <Settings/>, type: "settings", color: "from-gray-500 to-slate-500" },
+    { id: "trash", title: "Trash", icon: <Trash2Icon/>, type: "trash", color: "from-red-500 to-pink-500" },
   ]
 
   const handleItemClick = (app: (typeof dockApps)[0]) => {

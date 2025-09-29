@@ -1,7 +1,7 @@
 "use client"
 
 interface DockItemProps {
-  icon: string
+  icon: React.ReactNode
   title: string
   isOpen: boolean
   isMinimized: boolean

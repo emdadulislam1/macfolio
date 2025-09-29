@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useTheme } from "@/hooks/use-theme"
+import { Battery, Moon, Music, Network, Search, Sun, User } from "lucide-react"
 
 interface MacOSMenuBarProps {
   onSpotlightOpen: () => void
@@ -55,7 +56,9 @@ export function MacOSMenuBar({ onSpotlightOpen }: MacOSMenuBarProps) {
         {/* Left side - App menu */}
         <div className="flex items-center space-x-6 text-sm font-medium">
           <div className="flex items-center space-x-1">
-            <div className="w-4 h-4">🍎</div>
+            <div className="w-4 h-4">
+                <User/>
+            </div>
           </div>
           <span className={`
             font-semibold cursor-pointer px-2 py-1 rounded transition-colors
@@ -118,7 +121,7 @@ export function MacOSMenuBar({ onSpotlightOpen }: MacOSMenuBarProps) {
               `}
             >
               <div className="w-4 h-4 flex items-center justify-center">
-                {theme === 'dark' ? '☀️' : '🌙'}
+                {theme === 'dark' ? <Sun/> : <Moon/>}
               </div>
             </button>
             <div className={`
@@ -128,7 +131,7 @@ export function MacOSMenuBar({ onSpotlightOpen }: MacOSMenuBarProps) {
                 : 'hover:bg-black/10'
               }
             `}>
-              <div className="w-4 h-4 flex items-center justify-center">🔋</div>
+              <div className="w-4 h-4 flex items-center justify-center"><Battery/></div>
             </div>
             <div className={`
               cursor-pointer p-1 rounded transition-colors
@@ -137,7 +140,7 @@ export function MacOSMenuBar({ onSpotlightOpen }: MacOSMenuBarProps) {
                 : 'hover:bg-black/10'
               }
             `}>
-              <div className="w-4 h-4 flex items-center justify-center">📶</div>
+              <div className="w-4 h-4 flex items-center justify-center"><Network/></div>
             </div>
             <div className={`
               cursor-pointer p-1 rounded transition-colors
@@ -146,7 +149,7 @@ export function MacOSMenuBar({ onSpotlightOpen }: MacOSMenuBarProps) {
                 : 'hover:bg-black/10'
               }
             `}>
-              <div className="w-4 h-4 flex items-center justify-center">🔊</div>
+              <div className="w-4 h-4 flex items-center justify-center"><Music/></div>
             </div>
           </div>
           
@@ -173,7 +176,7 @@ export function MacOSMenuBar({ onSpotlightOpen }: MacOSMenuBarProps) {
             `}
             title="Spotlight Search (⌘Space)"
           >
-            <div className="w-4 h-4 flex items-center justify-center">🔍</div>
+            <div className="w-4 h-4 flex items-center justify-center"><Search/></div>
           </button>
         </div>
       </div>

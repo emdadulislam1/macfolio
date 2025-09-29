@@ -46,7 +46,7 @@ export function OSWindow({
     if (target.tagName === 'BUTTON' || target.closest('button')) {
       return
     }
-    
+
     setIsDragging(true)
     setDragOffset({
       x: e.clientX - position.x,
@@ -86,11 +86,7 @@ export function OSWindow({
     <div
       ref={windowRef}
       className={`
-        absolute rounded-2xl shadow-3xl border overflow-hidden animate-scale-in backdrop-blur-2xl
-        ${theme === 'dark' 
-          ? 'bg-gray-800/90 border-gray-600/50' 
-          : 'bg-white/90 border-gray-300/50'
-        }
+        absolute rounded-2xl shadow-3xl border overflow-hidden animate-scale-in backdrop-blur-2xl bg-white/90 border-gray-300/50 dark:bg-gray-800/90 dark:border-gray-600/50
       `}
       style={{
         left: position.x,
@@ -105,8 +101,8 @@ export function OSWindow({
       <div
         className={`
           window-header flex items-center justify-between px-5 py-4 cursor-move border-b transition-colors
-          ${theme === 'dark' 
-            ? 'bg-gray-700/80 border-gray-600/50' 
+          ${theme === 'dark'
+            ? 'bg-gray-700/80 border-gray-600/50'
             : 'bg-gray-100/80 border-gray-300/50'
           }
         `}
@@ -114,8 +110,8 @@ export function OSWindow({
       >
         {/* Traffic lights with improved design */}
         <div className="flex items-center gap-2">
-          <button 
-            className="group w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center" 
+          <button
+            className="group w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center"
             onClick={onClose}
           >
             <span className="opacity-0 group-hover:opacity-100 text-red-900 text-[10px] font-bold transition-opacity">×</span>
@@ -130,7 +126,7 @@ export function OSWindow({
             <span className="opacity-0 group-hover:opacity-100 text-green-900 text-[10px] font-bold transition-opacity">+</span>
           </button>
         </div>
-        
+
         {/* Window title */}
         <div className="flex-1 text-center">
           <span className={`
@@ -140,7 +136,7 @@ export function OSWindow({
             {title}
           </span>
         </div>
-        
+
         {/* Window controls spacer */}
         <div className="w-16" />
       </div>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useTheme } from '@/hooks/use-theme'
+import { Apple, Calculator, Flashlight, Layout, Pencil, Phone, Settings, Text, User } from 'lucide-react'
 
 interface SpotlightProps {
   isOpen: boolean
@@ -10,15 +11,15 @@ interface SpotlightProps {
 }
 
 const searchItems = [
-  { id: 'about', title: 'About Me', type: 'about', icon: '👨‍💻', category: 'Portfolio' },
-  { id: 'services', title: 'Services', type: 'services', icon: '⚡', category: 'Portfolio' },
-  { id: 'portfolio', title: 'Portfolio', type: 'portfolio', icon: '🎨', category: 'Portfolio' },
-  { id: 'contact', title: 'Contact', type: 'contact', icon: '💬', category: 'Portfolio' },
-  { id: 'resume', title: 'Resume', type: 'resume', icon: '📋', category: 'Portfolio' },
-  { id: 'blog', title: 'Blog', type: 'blog', icon: '✍️', category: 'Portfolio' },
-  { id: 'finder', title: 'Finder', type: 'finder', icon: '📁', category: 'Applications' },
-  { id: 'calculator', title: 'Calculator', type: 'calculator', icon: '🧮', category: 'Applications' },
-  { id: 'system-preferences', title: 'System Preferences', type: 'settings', icon: '⚙️', category: 'Applications' },
+  { id: 'about', title: 'About Me', type: 'about', icon: <User/>, category: 'Portfolio' },
+  { id: 'services', title: 'Services', type: 'services', icon: <Flashlight/>, category: 'Portfolio' },
+  { id: 'portfolio', title: 'Portfolio', type: 'portfolio', icon: <Layout/>, category: 'Portfolio' },
+  { id: 'contact', title: 'Contact', type: 'contact', icon: <Phone/>, category: 'Portfolio' },
+  { id: 'resume', title: 'Resume', type: 'resume', icon: <Text/>, category: 'Portfolio' },
+  { id: 'blog', title: 'Blog', type: 'blog', icon: <Pencil/>, category: 'Portfolio' },
+  { id: 'finder', title: 'Finder', type: 'finder', icon: <Apple/>, category: 'Applications' },
+  { id: 'calculator', title: 'Calculator', type: 'calculator', icon: <Calculator/>, category: 'Applications' },
+  { id: 'system-preferences', title: 'System Preferences', type: 'settings', icon: <Settings/>, category: 'Applications' },
 ]
 
 export function Spotlight({ isOpen, onClose, onOpenWindow }: SpotlightProps) {
