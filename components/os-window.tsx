@@ -37,6 +37,7 @@ export function OSWindow({
 }: OSWindowProps) {
   const [isDragging, setIsDragging] = useState(false)
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
+  const [isMinimizing, setIsMinimizing] = useState(false)
   const { theme } = useTheme()
   const windowRef = useRef<HTMLDivElement>(null)
 
@@ -80,57 +81,73 @@ export function OSWindow({
     }
   }, [isDragging, dragOffset, onUpdatePosition])
 
-  if (isMinimized) return null
+  // Handle minimize animation
+  const handleMinimize = () => {
+    setIsMinimizing(true)
+    // Wait for animation to complete before actually minimizing
+    setTimeout(() => {
+      onMinimize()
+      setIsMinimizing(false)
+    }, 400) // Match animation duration
+  }
+
+  if (isMinimized && !isMinimizing) return null
 
   return (
     <div
       ref={windowRef}
       className={`
-        absolute rounded-2xl shadow-3xl border overflow-hidden animate-scale-in backdrop-blur-2xl bg-white/90 border-gray-300/50 dark:bg-gray-800/90 dark:border-gray-600/50
+        absolute rounded-xl overflow-hidden animate-scale-in
+        shadow-[0_0_0_0.5px_rgba(0,0,0,0.15),0_25px_50px_-12px_rgba(0,0,0,0.5)]
+        ${theme === 'dark'
+          ? 'bg-gray-800/95 border border-gray-700/50'
+          : 'bg-white/95 border border-gray-300/50'
+        }
+        backdrop-blur-2xl
       `}
       style={{
         left: position.x,
-        top: position.y + 32, // Account for menu bar
+        top: position.y + 28, // Account for menu bar (reduced from 32)
         width: size.width,
         height: size.height,
         zIndex,
       }}
       onMouseDown={() => onFocus()}
     >
-      {/* Window Header with modern glass effect */}
+      {/* Window Header - authentic macOS style */}
       <div
         className={`
-          window-header flex items-center justify-between px-5 py-4 cursor-move border-b transition-colors
+          window-header flex items-center justify-between px-4 py-2.5 cursor-move border-b transition-all duration-200
           ${theme === 'dark'
-            ? 'bg-gray-700/80 border-gray-600/50'
-            : 'bg-gray-100/80 border-gray-300/50'
+            ? 'bg-gray-800/90 border-gray-700/50'
+            : 'bg-gray-50/90 border-gray-200/50'
           }
         `}
         onMouseDown={handleMouseDown}
       >
-        {/* Traffic lights with improved design */}
+        {/* Traffic lights - authentic macOS design */}
         <div className="flex items-center gap-2">
           <button
-            className="group w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center"
+            className="group w-3 h-3 rounded-full bg-[#FF5F57] hover:bg-[#FF5F57]/90 transition-all duration-150 flex items-center justify-center shadow-sm"
             onClick={onClose}
           >
-            <span className="opacity-0 group-hover:opacity-100 text-red-900 text-[10px] font-bold transition-opacity">×</span>
+            <span className="opacity-0 group-hover:opacity-100 text-[#8A0000] text-[9px] font-bold leading-none transition-opacity">×</span>
           </button>
           <button
-            className="group w-3 h-3 rounded-full bg-yellow-500 hover:bg-yellow-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center"
+            className="group w-3 h-3 rounded-full bg-[#FEBC2E] hover:bg-[#FEBC2E]/90 transition-all duration-150 flex items-center justify-center shadow-sm"
             onClick={onMinimize}
           >
-            <span className="opacity-0 group-hover:opacity-100 text-yellow-900 text-[10px] font-bold transition-opacity">−</span>
+            <span className="opacity-0 group-hover:opacity-100 text-[#995700] text-[9px] font-bold leading-none transition-opacity pb-0.5">−</span>
           </button>
-          <button className="group w-3 h-3 rounded-full bg-green-500 hover:bg-green-400 transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center">
-            <span className="opacity-0 group-hover:opacity-100 text-green-900 text-[10px] font-bold transition-opacity">+</span>
+          <button className="group w-3 h-3 rounded-full bg-[#28C840] hover:bg-[#28C840]/90 transition-all duration-150 flex items-center justify-center shadow-sm">
+            <span className="opacity-0 group-hover:opacity-100 text-[#006500] text-[9px] font-bold leading-none transition-opacity">⤢</span>
           </button>
         </div>
 
         {/* Window title */}
-        <div className="flex-1 text-center">
+        <div className="flex-1 text-center absolute left-0 right-0 pointer-events-none">
           <span className={`
-            text-sm font-semibold drop-shadow-sm
+            text-[13px] font-medium
             ${theme === 'dark' ? 'text-white/90' : 'text-gray-900/90'}
           `}>
             {title}
@@ -143,8 +160,8 @@ export function OSWindow({
 
       {/* Window Content */}
       <div className={`
-        flex-1 overflow-auto transition-colors
-        ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}
+        flex-1 overflow-auto transition-colors h-[calc(100%-40px)]
+        ${theme === 'dark' ? 'bg-gray-800/95' : 'bg-white/95'}
       `}>
         <WindowContent type={type} />
       </div>

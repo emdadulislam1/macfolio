@@ -86,8 +86,22 @@ export default function OSInterface() {
     return (
       <ThemeProvider>
         <div className="h-screen w-screen bg-black overflow-hidden relative">
-          {/* iOS wallpaper */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600" />
+          {/* iOS wallpaper - authentic iOS 17/18 gradient */}
+          <div className="absolute inset-0">
+            {/* Base gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500" />
+            
+            {/* Layered mesh gradients for depth */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-600/40 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-purple-600/30 to-pink-600/40" />
+            
+            {/* Subtle radial gradients */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-blue-400/30 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-pink-400/30 via-transparent to-transparent" />
+            
+            {/* Noise texture */}
+            <div className="absolute inset-0 opacity-[0.02] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbHRlcj0idXJsKCNhKSIvPjwvc3ZnPg==')] bg-repeat" />
+          </div>
 
           {currentIOSApp ? (
             <IOSAppView appType={currentIOSApp} onClose={() => setCurrentIOSApp(null)} />

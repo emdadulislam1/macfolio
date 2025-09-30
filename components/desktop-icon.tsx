@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { AppIcon } from "./app-icon"
 
 interface DesktopIconProps {
   title: string
@@ -11,62 +11,15 @@ interface DesktopIconProps {
 }
 
 export function DesktopIcon({ title, icon, onClick, delay = 0, gradient = "from-white/20 to-white/10" }: DesktopIconProps) {
-  const [isSelected, setIsSelected] = useState(false)
-  const [isHovered, setIsHovered] = useState(false)
-
   return (
-    <div
-      className="flex flex-col items-center cursor-pointer group w-20"
+    <AppIcon
+      title={title}
+      icon={icon}
+      color={gradient}
       onClick={onClick}
-      onMouseDown={() => setIsSelected(true)}
-      onMouseUp={() => setIsSelected(false)}
-      onMouseLeave={() => {
-        setIsSelected(false)
-        setIsHovered(false)
-      }}
-      onMouseEnter={() => setIsHovered(true)}
-      style={{ animationDelay: `${delay}s` }}
-    >
-      {/* Icon Container with Glass Effect */}
-      <div className="relative">
-        <div
-          className={`
-          w-16 h-16 rounded-2xl flex items-center justify-center text-2xl
-          bg-gradient-to-br ${gradient}
-          backdrop-blur-xl border border-white/30
-          shadow-2xl shadow-black/50
-          transition-all duration-300 ease-out
-          relative overflow-hidden
-          ${isHovered ? "scale-110 shadow-3xl" : ""}
-          ${isSelected ? "scale-95" : ""}
-          animate-fade-in-up
-        `}
-        >
-          {/* Glass reflection effect */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent rounded-2xl" />
-          <div className="absolute top-1 left-1 w-6 h-6 bg-white/30 rounded-full blur-sm" />
-          
-          {/* Icon */}
-          <span className="relative z-10 drop-shadow-lg filter brightness-110">{icon}</span>
-        </div>
-        
-       
-      </div>
-
-      {/* Label with Glass Effect */}
-      <span
-        className={`
-        mt-2 text-xs font-medium text-center leading-tight
-        px-3 py-1 rounded-lg max-w-20
-        transition-all duration-300
-        ${isSelected 
-          && "bg-blue-500/80 text-white backdrop-blur-xl border border-blue-400/50 shadow-lg" 
-        }
-        drop-shadow-lg
-      `}
-      >
-        {title}
-      </span>
-    </div>
+      variant="desktop"
+      size="md"
+      delay={delay}
+    />
   )
 }
