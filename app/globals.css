@@ -36,12 +36,11 @@
 }
 
 @keyframes scale-in {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.92);
   }
-
-  to {
+  100% {
     opacity: 1;
     transform: scale(1);
   }
@@ -94,7 +93,8 @@
 }
 
 .animate-scale-in {
-  animation: scale-in 0.3s ease-out;
+  animation: scale-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
 .animate-float {
@@ -237,6 +237,25 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* GPU Acceleration for smooth animations */
+.animate-scale-in,
+.animate-minimize-to-dock,
+.macos-window-open,
+.macos-dock-bounce,
+.animate-fade-in-up,
+.ios-icon,
+.ios-icon-button {
+  -webkit-transform: translateZ(0);
+  -moz-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  -o-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  perspective: 1000;
+}
+
 /* Theme classes */
 .light {
   --bg-primary: #ffffff;
@@ -293,18 +312,6 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -385,15 +392,11 @@ body {
 }
 
 .animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-.animate-scale-in {
-  animation: scale-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: fade-in-up 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .animate-fade-in {
-  animation: fade-in 0.2s ease-out forwards;
+  animation: fade-in 0.3s ease-out forwards;
 }
 
 /* Added iOS animation classes */
@@ -487,13 +490,13 @@ body {
 
 /* macOS-specific animations */
 @keyframes macos-window-open {
-  from {
+  0% {
     opacity: 0;
-    transform: scale(0.9) translateY(20px);
+    transform: scale(0.92);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: scale(1);
   }
 }
 
@@ -506,12 +509,98 @@ body {
   }
 }
 
+/* macOS Minimize/Genie Effect Animation - Ultra Smooth */
+@keyframes minimize-to-dock-genie {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0) translateX(0);
+    filter: blur(0px);
+  }
+  
+  15% {
+    opacity: 0.95;
+    transform: scale(0.95) translateY(5vh) translateX(0);
+    filter: blur(0px);
+  }
+  
+  35% {
+    opacity: 0.85;
+    transform: scale(0.75) translateY(15vh) translateX(0);
+    filter: blur(0.5px);
+  }
+  
+  55% {
+    opacity: 0.6;
+    transform: scale(0.45) translateY(30vh) translateX(0);
+    filter: blur(1px);
+  }
+  
+  75% {
+    opacity: 0.3;
+    transform: scale(0.2) translateY(45vh) translateX(0);
+    filter: blur(1.5px);
+  }
+  
+  90% {
+    opacity: 0.1;
+    transform: scale(0.08) translateY(55vh) translateX(0);
+    filter: blur(2px);
+  }
+  
+  100% {
+    opacity: 0;
+    transform: scale(0.01) translateY(65vh) translateX(0);
+    filter: blur(3px);
+  }
+}
+
+/* Alternative scale effect with warp */
+@keyframes minimize-scale-effect {
+  0% {
+    opacity: 1;
+    transform: scale(1) scaleY(1);
+    transform-origin: center bottom;
+  }
+  
+  20% {
+    transform: scale(0.9) scaleY(0.95);
+  }
+  
+  40% {
+    opacity: 0.9;
+    transform: scale(0.7) scaleY(0.85);
+  }
+  
+  60% {
+    opacity: 0.7;
+    transform: scale(0.4) scaleY(0.6);
+  }
+  
+  80% {
+    opacity: 0.3;
+    transform: scale(0.15) scaleY(0.3);
+  }
+  
+  100% {
+    opacity: 0;
+    transform: scale(0.01) scaleY(0.05);
+  }
+}
+
 .macos-window-open {
-  animation: macos-window-open 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: macos-window-open 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
 .macos-dock-bounce {
-  animation: macos-bounce 0.6s ease-in-out;
+  animation: macos-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-minimize-to-dock {
+  animation: minimize-to-dock-genie 0.55s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+  pointer-events: none;
+  transform-origin: center bottom;
+  will-change: transform, opacity, filter;
 }
 
 .ios-app-view {

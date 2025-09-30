@@ -120,7 +120,13 @@ export default function OSInterface() {
         <ModernWallpaper />
 
         {/* macOS Menu Bar */}
-        <MacOSMenuBar onSpotlightOpen={() => setIsSpotlightOpen(true)} />
+        <MacOSMenuBar 
+          onSpotlightOpen={() => setIsSpotlightOpen(true)} 
+          onToggleTheme={() => {
+            const root = document.documentElement
+            root.classList.toggle('dark')
+          }}
+        />
 
         {/* Spotlight Search */}
         <Spotlight 

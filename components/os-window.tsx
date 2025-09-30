@@ -4,7 +4,6 @@ import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
 import { WindowContent } from "./window-content"
-import { useTheme } from "@/hooks/use-theme"
 
 interface OSWindowProps {
   id: string
@@ -38,7 +37,6 @@ export function OSWindow({
   const [isDragging, setIsDragging] = useState(false)
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
   const [isMinimizing, setIsMinimizing] = useState(false)
-  const { theme } = useTheme()
   const windowRef = useRef<HTMLDivElement>(null)
 
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -88,7 +86,7 @@ export function OSWindow({
     setTimeout(() => {
       onMinimize()
       setIsMinimizing(false)
-    }, 400) // Match animation duration
+    }, 550) // Match animation duration (0.55s)
   }
 
   if (isMinimized && !isMinimizing) return null
@@ -97,13 +95,11 @@ export function OSWindow({
     <div
       ref={windowRef}
       className={`
-        absolute rounded-xl overflow-hidden animate-scale-in
+        absolute rounded-xl overflow-hidden
         shadow-[0_0_0_0.5px_rgba(0,0,0,0.15),0_25px_50px_-12px_rgba(0,0,0,0.5)]
-        ${theme === 'dark'
-          ? 'bg-gray-800/95 border border-gray-700/50'
-          : 'bg-white/95 border border-gray-300/50'
-        }
+        bg-white/95 dark:bg-gray-800/95 border border-gray-300/50 dark:border-gray-700/50
         backdrop-blur-2xl
+        ${isMinimizing ? 'animate-minimize-to-dock' : 'animate-scale-in'}
       `}
       style={{
         left: position.x,
@@ -116,13 +112,7 @@ export function OSWindow({
     >
       {/* Window Header - authentic macOS style */}
       <div
-        className={`
-          window-header flex items-center justify-between px-4 py-2.5 cursor-move border-b transition-all duration-200
-          ${theme === 'dark'
-            ? 'bg-gray-800/90 border-gray-700/50'
-            : 'bg-gray-50/90 border-gray-200/50'
-          }
-        `}
+        className="window-header flex items-center justify-between px-4 py-2.5 cursor-move border-b transition-all duration-200 bg-gray-50/90 dark:bg-gray-800/90 border-gray-200/50 dark:border-gray-700/50"
         onMouseDown={handleMouseDown}
       >
         {/* Traffic lights - authentic macOS design */}
@@ -135,7 +125,7 @@ export function OSWindow({
           </button>
           <button
             className="group w-3 h-3 rounded-full bg-[#FEBC2E] hover:bg-[#FEBC2E]/90 transition-all duration-150 flex items-center justify-center shadow-sm"
-            onClick={onMinimize}
+            onClick={handleMinimize}
           >
             <span className="opacity-0 group-hover:opacity-100 text-[#995700] text-[9px] font-bold leading-none transition-opacity pb-0.5">−</span>
           </button>
@@ -146,10 +136,7 @@ export function OSWindow({
 
         {/* Window title */}
         <div className="flex-1 text-center absolute left-0 right-0 pointer-events-none">
-          <span className={`
-            text-[13px] font-medium
-            ${theme === 'dark' ? 'text-white/90' : 'text-gray-900/90'}
-          `}>
+          <span className="text-[13px] font-medium text-gray-900/90 dark:text-white/90">
             {title}
           </span>
         </div>
@@ -159,10 +146,7 @@ export function OSWindow({
       </div>
 
       {/* Window Content */}
-      <div className={`
-        flex-1 overflow-auto transition-colors h-[calc(100%-40px)]
-        ${theme === 'dark' ? 'bg-gray-800/95' : 'bg-white/95'}
-      `}>
+      <div className="flex-1 overflow-auto transition-colors h-[calc(100%-40px)] bg-white/95 dark:bg-gray-800/95">
         <WindowContent type={type} />
       </div>
     </div>

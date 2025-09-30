@@ -17,6 +17,7 @@ interface DockProps {
 
 export function Dock({ openWindows, onOpenWindow, onFocusWindow }: DockProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [bouncingIndex, setBouncingIndex] = useState<number | null>(null)
 
   const dockApps = [
     { id: "finder", title: "Finder", icon: <Apple/>, type: "finder", color: "from-blue-500 to-cyan-500" },
@@ -28,10 +29,13 @@ export function Dock({ openWindows, onOpenWindow, onFocusWindow }: DockProps) {
     { id: "trash", title: "Trash", icon: <Trash2Icon/>, type: "trash", color: "from-red-500 to-pink-500" },
   ]
 
-  const handleItemClick = (app: (typeof dockApps)[0]) => {
+  const handleItemClick = (app: (typeof dockApps)[0], index: number) => {
     const openWindow = openWindows.find((w) => w.type === app.type)
     if (openWindow) {
       if (openWindow.isMinimized) {
+        // Trigger bounce animation for restore
+        setBouncingIndex(index)
+        setTimeout(() => setBouncingIndex(null), 600)
         // Restore the minimized window by triggering the openWindow function
         onOpenWindow(app.type, app.title)
       } else {
@@ -39,7 +43,9 @@ export function Dock({ openWindows, onOpenWindow, onFocusWindow }: DockProps) {
         onFocusWindow(openWindow.id)
       }
     } else {
-      // Open new window
+      // Open new window - bounce animation
+      setBouncingIndex(index)
+      setTimeout(() => setBouncingIndex(null), 600)
       onOpenWindow(app.type, app.title)
     }
   }
@@ -74,11 +80,12 @@ export function Dock({ openWindows, onOpenWindow, onFocusWindow }: DockProps) {
             const isOpen = openWindows.some((w) => w.type === app.type)
             const isMinimized = openWindows.some((w) => w.type === app.type && w.isMinimized)
             const scale = getScale(index)
+            const isBouncing = bouncingIndex === index
 
             return (
               <div 
                 key={app.id}
-                className="transition-transform duration-300 ease-out"
+                className={`transition-transform duration-300 ease-out ${isBouncing ? 'macos-dock-bounce' : ''}`}
                 style={{ 
                   transform: hoveredIndex !== null ? `scale(${scale}) translateY(${scale > 1 ? -8 * (scale - 1) : 0}px)` : 'scale(1)',
                 }}
@@ -92,7 +99,7 @@ export function Dock({ openWindows, onOpenWindow, onFocusWindow }: DockProps) {
                   isHovered={hoveredIndex === index}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  onClick={() => handleItemClick(app)}
+                  onClick={() => handleItemClick(app, index)}
                 />
               </div>
             )
